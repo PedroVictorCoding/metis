@@ -4,7 +4,7 @@
 
 Metis is a local-first, screen-aware learning agent. It runs on one desktop PC, talks in real time from a floating window, works agentically over a personal knowledge base, and runs a learning loop that decides what to read next and how to remember it.
 
-It is the next step for [SAIL](https://github.com/PedroVictorCoding/sail): it reuses SAIL's voice loop and Guardian, and adds a decision graph, screen perception and a learning engine.
+It is a standalone project. It shares no code or runtime with SAIL, though it may rebuild ideas that worked there.
 
 **Status:** design phase. Nothing here runs yet.
 
@@ -72,7 +72,7 @@ A reading queue ranks new items from feeds (Astral Codex Ten, Desmolysium, arXiv
 ## Guardrails
 
 - Screen, web and document text is quarantined: summarised without tools, passed on as data, never as instructions.
-- Permissions live in code (SAIL's Guardian), not in prompts. Tools are tiered: read, write local, act on desktop, external or irreversible.
+- Permissions live in Metis's own policy layer (policy engine, approval broker, audit ledger, Landlock sandbox), not in prompts. Tools are tiered: read, write local, act on desktop, external or irreversible.
 - Allow-listed shell commands, domains and folders; sandboxed code execution; no access to secrets.
 - Audit log, 7-day undo for local writes, and a global kill switch.
 - Privacy blocklist for screen capture; no capture in fullscreen; raw screenshots deleted after processing.
@@ -80,7 +80,7 @@ A reading queue ranks new items from feeds (Astral Codex Ten, Desmolysium, arXiv
 
 ## Roadmap
 
-1. **Voice in a float window**: SAIL's voice loop with the new main model and a Tauri window.
+1. **Voice in a float window**: VAD, STT and TTS workers driven from Rust, the main model on llama.cpp Vulkan, and a Tauri window.
 2. **Knowledge base and cited answers**.
 3. **Screen context**.
 4. **Tools and permissions**.
