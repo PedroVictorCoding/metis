@@ -33,6 +33,8 @@ flowchart TB
     Ingest[Ingestion<br/>notes, RSS, arXiv, PubMed, OpenAlex] --> Store
 ```
 
+For the stage-by-stage flow of a single turn (listen, route, spec rewrite, tools, monitor, act, memory, speak), see [WORKFLOW.md](WORKFLOW.md).
+
 ### Decision graph
 
 Every message passes through **Tev1 4B**, a small decision model that reads a state, a question and 2–24 labelled options and answers with one letter. It picks the path at the front door (answer, retrieve, look at the screen, plan with tools, learning session, ask or escalate), and the main model can call it mid-plan through a `decide(question, options)` tool.
